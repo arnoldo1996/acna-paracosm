@@ -1,0 +1,100 @@
+﻿# Build output
+build/
+Builds/
+out/
+cmake-build-*/
+
+# JUCE is vendored by a shallow clone; do not commit the full tree by default.
+external/JUCE/
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+.DS_Store
+Thumbs.db
+
+dist/
+*.vst3
+*.component
+*.exe
+*.pdb
+*.ilk
+
+# === ACNA GitHub hygiene (generated) ===
+# Build output
+build/
+Build/
+out/
+cmake-build-*/
+_deps/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+compile_commands.json
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+*.log
+
+# Packaging and binaries: publish these as release assets, never commit them
+dist/
+_CPack_Packages/
+package/
+*.exe
+*.msi
+*.zip
+*.dll
+*.dylib
+*.so
+*.app/
+*.vst3
+*.vst3/
+*.component
+*.pkg
+*.dmg
+
+# Vendored frameworks: fetch with CMake or use a Git submodule
+JUCE/
+external/JUCE/
+third_party/JUCE/
+plugin/JUCE/
+
+# Generated media and local sessions
+Exports/
+renders/
+captures/
+/*.wav
+/*.aiff
+/*.flac
+/*.mp3
+/*.ogg
+/*.acnap
+
+# Secrets and signing material
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+# === end ACNA GitHub hygiene ===

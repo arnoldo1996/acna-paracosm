@@ -1,0 +1,42 @@
+ACNA PARACOSM 0.1.0 — Installation
+==================================
+
+Installer
+---------
+The recommended route is ACNA_PARACOSM_v0.1.0_Setup.exe.
+
+It installs:
+  * VST3:      C:\Program Files\Common Files\VST3\ACNA PARACOSM.vst3
+  * Standalone: C:\Program Files\ACNA Audio\ACNA PARACOSM\ACNA PARACOSM.exe
+  * Start-menu shortcut and uninstaller
+
+The installer requires administrator rights because it writes to the shared VST3
+folder. Close your DAW before installing or updating.
+
+Portable package
+----------------
+If you cannot run the installer, use ACNA_PARACOSM_v0.1.0_Portable.zip:
+
+  1. Copy VST3\ACNA PARACOSM.vst3 into a folder your host scans, for example:
+       C:\Program Files\Common Files\VST3\
+     or a user VST3 folder configured in your DAW.
+  2. Run Standalone\ACNA PARACOSM.exe directly, or copy it anywhere you like.
+  3. Rescan plugins in your DAW.
+
+Requirements
+------------
+  * Windows 10/11, 64-bit
+  * A VST3-compatible host for the plugin build
+  * Speakers/audio interface configured in the standalone
+
+Notes
+-----
+  * Presets saved with "Save Patch" write .paracosm files plus optional
+    _harvest.wav and _rebirth.wav sidecar files next to them.
+  * Captured material is not embedded in DAW preset state.
+
+Uninstall
+---------
+Use Windows Settings > Apps > ACNA PARACOSM, or the Start-menu uninstaller.
+Uninstalling removes the VST3 bundle and standalone. User patch files and
+captured sidecars are not deleted.

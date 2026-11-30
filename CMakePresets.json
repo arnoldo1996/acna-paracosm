@@ -1,0 +1,37 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 22,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "windows",
+            "displayName": "Windows / Visual Studio 2022",
+            "generator": "Visual Studio 17 2022",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "tests",
+            "configurePreset": "windows",
+            "configuration": "Release",
+            "targets": [ "ParacosmTests" ]
+        },
+        {
+            "name": "plugin",
+            "configurePreset": "windows",
+            "configuration": "Release",
+            "targets": [ "ACNA_PARACOSM_VST3", "ACNA_PARACOSM_Standalone" ]
+        },
+        {
+            "name": "host-check",
+            "configurePreset": "windows",
+            "configuration": "Release",
+            "targets": [ "ParacosmPluginLoadTest" ]
+        }
+    ]
+}
