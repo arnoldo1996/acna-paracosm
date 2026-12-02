@@ -17,6 +17,10 @@ struct SmoothedValue
             coeff = 1.0f;
         else
             coeff = 1.0f - std::exp (-1.0f / (seconds * (float) sampleRate));
+
+        // Match ACNA DSP LAB: never let the coefficient reach zero, which would
+        // freeze the smoother, and never exceed 1 (instant response).
+        coeff = coeff < 1.0e-6f ? 1.0e-6f : (coeff > 1.0f ? 1.0f : coeff);
     }
 
     void setTarget (float v) noexcept { target = v; }
@@ -24,6 +28,8 @@ struct SmoothedValue
     float next() noexcept
     {
         current += (target - current) * coeff;
+        if (std::abs (target - current) < 1.0e-7f)
+            current = target;
         return current;
     }
 };

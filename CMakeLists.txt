@@ -84,7 +84,7 @@ set(PARACOSM_SHARED_HEADERS
 
 juce_add_plugin(ACNA_PARACOSM
     COMPANY_NAME "ACNA Audio"
-    BUNDLE_ID "com.acna.paracosm"
+    BUNDLE_ID "audio.acna.paracosm"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
@@ -92,12 +92,16 @@ juce_add_plugin(ACNA_PARACOSM
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Prcs
+    PLUGIN_CODE AcPc
     PRODUCT_NAME "ACNA PARACOSM"
+    DESCRIPTION "Hybrid synthesis, sampling, resynthesis and intelligent sub-bass"
+    PLUGIN_CATEGORY "Instrument"
     VST3_CATEGORIES "Instrument"
     AU_MAIN_TYPE "kAudioUnitType_MusicDevice"
     FORMATS VST3 Standalone
-)
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(ACNA_PARACOSM PRIVATE
     ${PARACOSM_SHARED_SOURCES}

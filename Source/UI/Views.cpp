@@ -1,5 +1,6 @@
 #include "Views.h"
 #include "Plugin/ParameterIDs.h"
+#include "AcnaUserPaths.h"
 
 namespace acna
 {
@@ -973,7 +974,7 @@ DnaView::DnaView (ACNAAudioProcessor& processor)
     };
 
     savePatchButton.onClick = [this] {
-        const auto defaultFile = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+        const auto defaultFile = acna::userpaths::patches ("PARACOSM")
                                      .getChildFile ("ACNA PARACOSM.paracosm");
         fileChooser = std::make_unique<juce::FileChooser> ("Save ACNA PARACOSM patch", defaultFile, "*.paracosm");
         fileChooser->launchAsync (juce::FileBrowserComponent::saveMode
@@ -986,7 +987,7 @@ DnaView::DnaView (ACNAAudioProcessor& processor)
     };
 
     loadPatchButton.onClick = [this] {
-        const auto defaultFile = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory);
+        const auto defaultFile = acna::userpaths::patches ("PARACOSM");
         fileChooser = std::make_unique<juce::FileChooser> ("Load ACNA PARACOSM patch", defaultFile, "*.paracosm");
         fileChooser->launchAsync (juce::FileBrowserComponent::openMode
                                       | juce::FileBrowserComponent::canSelectFiles,

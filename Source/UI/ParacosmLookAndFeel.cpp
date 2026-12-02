@@ -1,23 +1,59 @@
-#include "ParacosmLookAndFeel.h"
+﻿#include "ParacosmLookAndFeel.h"
+
+#include "AcnaBrandTheme.h"
 
 namespace acna
 {
-const juce::Colour ParacosmLookAndFeel::background { 0xff07080d };
-const juce::Colour ParacosmLookAndFeel::panel { 0xff121520 };
-const juce::Colour ParacosmLookAndFeel::panelDeep { 0xff0a0c13 };
-const juce::Colour ParacosmLookAndFeel::line { 0xff262c3d };
-const juce::Colour ParacosmLookAndFeel::cyan { 0xff4ce7ff };
-const juce::Colour ParacosmLookAndFeel::violet { 0xff8b5cff };
-const juce::Colour ParacosmLookAndFeel::magenta { 0xffff54d4 };
-const juce::Colour ParacosmLookAndFeel::lime { 0xffc9ff5e };
-const juce::Colour ParacosmLookAndFeel::amber { 0xffffb75c };
-const juce::Colour ParacosmLookAndFeel::accent { 0xff4ce7ff };
-const juce::Colour ParacosmLookAndFeel::accentDim { 0xff2c8b9d };
-const juce::Colour ParacosmLookAndFeel::text { 0xffeef1fb };
-const juce::Colour ParacosmLookAndFeel::textDim { 0xff7d879f };
-const juce::Colour ParacosmLookAndFeel::warning { 0xffff5f7d };
+juce::Colour ParacosmLookAndFeel::background { 0xff07080d };
+juce::Colour ParacosmLookAndFeel::panel { 0xff121520 };
+juce::Colour ParacosmLookAndFeel::panelDeep { 0xff0a0c13 };
+juce::Colour ParacosmLookAndFeel::line { 0xff262c3d };
+juce::Colour ParacosmLookAndFeel::cyan { 0xff4ce7ff };
+juce::Colour ParacosmLookAndFeel::violet { 0xff8b5cff };
+juce::Colour ParacosmLookAndFeel::magenta { 0xffff54d4 };
+juce::Colour ParacosmLookAndFeel::lime { 0xffc9ff5e };
+juce::Colour ParacosmLookAndFeel::amber { 0xffffb75c };
+juce::Colour ParacosmLookAndFeel::accent { 0xff4ce7ff };
+juce::Colour ParacosmLookAndFeel::accentDim { 0xff2c8b9d };
+juce::Colour ParacosmLookAndFeel::text { 0xffeef1fb };
+juce::Colour ParacosmLookAndFeel::textDim { 0xff7d879f };
+juce::Colour ParacosmLookAndFeel::warning { 0xffff5f7d };
+
+void ParacosmLookAndFeel::refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    background = p.background;
+    panel = p.surface;
+    panelDeep = p.backgroundAlt;
+    line = p.border;
+    text = p.text;
+    textDim = p.textMuted;
+    accent = p.accent;
+    accentDim = p.accentDim;
+    warning = p.danger;
+    cyan = p.secondary;
+    violet = p.secondarySoft;
+    magenta = p.secondaryDim;
+    lime = p.success;
+    amber = p.warning;
+}
+
+struct ParacosmBrandThemeInit
+{
+    ParacosmBrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Paracosm);
+        ParacosmLookAndFeel::refreshBrandPalette();
+        acna::brandtheme::addListener ([] { ParacosmLookAndFeel::refreshBrandPalette(); });
+    }
+} paracosmBrandThemeInit;
 
 ParacosmLookAndFeel::ParacosmLookAndFeel()
+{
+    refreshColours();
+}
+
+void ParacosmLookAndFeel::refreshColours()
 {
     setColour (juce::ResizableWindow::backgroundColourId, background);
     setColour (juce::Label::textColourId, text);
@@ -240,3 +276,4 @@ juce::Font ParacosmLookAndFeel::getTextButtonFont (juce::TextButton&, int)
     return juce::Font (juce::FontOptions (10.5f, juce::Font::bold));
 }
 } // namespace acna
+

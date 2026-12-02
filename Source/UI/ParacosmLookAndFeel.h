@@ -28,19 +28,25 @@ public:
     juce::Font getComboBoxFont (juce::ComboBox&) override;
     juce::Font getTextButtonFont (juce::TextButton&, int buttonHeight) override;
 
-    static const juce::Colour background;
-    static const juce::Colour panel;
-    static const juce::Colour panelDeep;
-    static const juce::Colour line;
-    static const juce::Colour accent;
-    static const juce::Colour accentDim;
-    static const juce::Colour cyan;
-    static const juce::Colour violet;
-    static const juce::Colour magenta;
-    static const juce::Colour lime;
-    static const juce::Colour amber;
-    static const juce::Colour text;
-    static const juce::Colour textDim;
-    static const juce::Colour warning;
+    static juce::Colour background;
+    static juce::Colour panel;
+    static juce::Colour panelDeep;
+    static juce::Colour line;
+    static juce::Colour accent;
+    static juce::Colour accentDim;
+    static juce::Colour cyan;
+    static juce::Colour violet;
+    static juce::Colour magenta;
+    static juce::Colour lime;
+    static juce::Colour amber;
+    static juce::Colour text;
+    static juce::Colour textDim;
+    static juce::Colour warning;
+
+    /** Re-read the Brand System surface palette. */
+    static void refreshBrandPalette();
+
+    /** Re-apply the cached JUCE colour IDs after a theme change. */
+    void refreshColours();
 };
 } // namespace acna

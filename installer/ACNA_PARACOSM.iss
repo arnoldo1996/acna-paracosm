@@ -1,4 +1,4 @@
-; ACNA PARACOSM — Windows installer (Inno Setup 6)
+; ACNA PARACOSM â€” Windows installer (Inno Setup 6)
 
 #define MyAppName "ACNA PARACOSM"
 #define MyAppVersion "0.1.0"
@@ -7,6 +7,9 @@
 #define BuildRoot "..\build\ACNA_PARACOSM_artefacts\Release"
 
 [Setup]
+WizardImageFile=..\Assets\acna-wizard.bmp
+WizardSmallImageFile=..\Assets\acna-wizard-small.bmp
+SetupIconFile=..\Assets\acna-audio.ico
 AppId={{8F3B2A97-5E4C-4A1D-9A7E-7C2B1D4E6F01}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
@@ -45,6 +48,9 @@ Source: "..\docs\UI_Gallery.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\docs\Palette.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "INSTALL.txt"; DestDir: "{app}"; Flags: ignoreversion
 
+Source: "..\docs\*.docx"; DestDir: "{app}\docs"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\Uninstall {#MyAppName}"; Filename: "{uninstallexe}"
@@ -55,3 +61,4 @@ Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: no
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{commoncf}\VST3\ACNA PARACOSM.vst3"
+

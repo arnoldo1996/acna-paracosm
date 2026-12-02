@@ -1,4 +1,8 @@
-#include "PluginEditor.h"
+﻿#include "PluginEditor.h"
+
+#include "AcnaBrandTheme.h"
+
+#include "AcnaBrand.h"
 
 namespace acna
 {
@@ -24,8 +28,8 @@ public:
         auto logo = bounds.reduced (20, 6).removeFromLeft (360);
 
         g.setColour (ParacosmLookAndFeel::cyan);
-        g.setFont (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)));
-        g.drawText ("A C N A   A U D I O", logo.removeFromTop (14), juce::Justification::centredLeft, false);
+        acna::brand::drawLockup (g, logo.removeFromTop (14).toFloat(),
+                                 ParacosmLookAndFeel::cyan, ParacosmLookAndFeel::violet, true);
 
         g.setColour (ParacosmLookAndFeel::text);
         g.setFont (juce::Font (juce::FontOptions (27.0f, juce::Font::bold)));
@@ -41,10 +45,10 @@ public:
         g.setColour (ParacosmLookAndFeel::textDim);
         g.setFont (juce::Font (juce::FontOptions (8.5f)));
         g.drawText ("VOICES " + juce::String (proc.getActiveVoiceCount()) + " / 8"
-                        + "   ·   CPU " + juce::String (juce::roundToInt (proc.getCpuLoad() * 100.0f)) + "%",
+                        + "   Â·   CPU " + juce::String (juce::roundToInt (proc.getCpuLoad() * 100.0f)) + "%",
                     right.removeFromTop (15), juce::Justification::centredRight, false);
 
-        g.drawText (juce::String (juce::roundToInt (proc.getCurrentSampleRate())) + " Hz  ·  VST3  ·  PHASE 0",
+        g.drawText (juce::String (juce::roundToInt (proc.getCurrentSampleRate())) + " Hz  Â·  VST3  Â·  PHASE 0",
                     right.removeFromTop (13), juce::Justification::centredRight, false);
 
         g.setColour (ParacosmLookAndFeel::cyan);
@@ -255,6 +259,14 @@ void ACNAAudioProcessorEditor::timerCallback()
 
 bool ACNAAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
 {
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        ParacosmLookAndFeel::refreshBrandPalette();
+        lookAndFeel.refreshColours();
+        sendLookAndFeelChange();
+        repaint();
+        return true;
+    }
     if (key.getModifiers().isCommandDown() && key.getKeyCode() == 'Z')
     {
         if (key.getModifiers().isShiftDown())
@@ -267,3 +279,4 @@ bool ACNAAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
     return false;
 }
 } // namespace acna
+
